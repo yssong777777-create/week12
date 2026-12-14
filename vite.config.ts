@@ -8,4 +8,14 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  server: {
+    proxy: {
+      '/api/mafra': {
+        target: 'http://211.237.50.150:7080',
+        changeOrigin: true,
+        rewrite: () =>
+          '/openapi/sample/xml/Grid_20151029000000000273_1/1/5',
+      },
+    },
+  },
 })

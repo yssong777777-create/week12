@@ -158,97 +158,237 @@
   font-size: 9px;
 }
 
-.market-today {
-  margin: 20px 7.2% 0;
-  padding: 17px 22px;
+.cart-panel {
+  position: fixed;
+  z-index: 10;
+  top: 78px;
+  right: 7.2%;
+  width: min(390px, calc(100% - 30px));
+  padding: 22px;
+  border: 1px solid #dfe3d8;
+  background: #fffef9;
+  box-shadow: 0 16px 40px #1f382c29;
+}
+
+.cart-panel-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  border: 1px solid #e8e9df;
-  background: #f4f4ec;
 }
 
-.market-today-heading h2 {
-  margin: 7px 0 3px;
+.cart-panel-heading h2 {
+  margin: 0;
   color: #244b39;
   font-family: var(--serif);
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 500;
-  letter-spacing: -0.05em;
 }
 
-.market-today-heading > p {
+.cart-panel-heading button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  color: #596e5c;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.cart-empty {
+  margin: 28px 0 10px;
   color: #85897e;
-  font-size: 9px;
+  font-size: 11px;
+  text-align: center;
 }
 
-.market-today-quotes {
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.market-quote {
-  min-width: 0;
-  min-height: 67px;
-  padding: 12px 15px;
+.cart-items {
+  margin-top: 17px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 12px;
-  border: 1px solid #e9e9e0;
-  background: #fbfaf6;
 }
 
-.market-quote-company,
-.market-quote-price {
+.cart-item {
+  padding-bottom: 12px;
+  display: grid;
+  grid-template-columns: 62px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #ecece4;
+}
+
+.cart-item > img {
+  width: 62px;
+  height: 62px;
+  object-fit: cover;
+}
+
+.cart-item-info {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
 
-.market-quote-company strong {
+.cart-item-info > strong {
+  overflow: hidden;
   color: #2e4838;
-  font-size: 12px;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.market-quote-company span,
-.market-quote-message {
-  color: #92958b;
+.cart-item-info > span,
+.cart-item > strong {
+  color: #85897e;
   font-size: 9px;
 }
 
-.market-quote-price {
+.cart-item > strong {
+  color: #2b4334;
+  font-size: 11px;
+}
+
+.cart-quantity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-quantity button {
+  width: 22px;
+  height: 22px;
+  border: 1px solid #dce1d7;
+  background: #fbfaf6;
+  color: #4a6b50;
+  cursor: pointer;
+}
+
+.cart-quantity b {
+  min-width: 12px;
+  color: #345240;
+  font-size: 10px;
+  text-align: center;
+}
+
+.cart-total {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #596e5c;
+  font-size: 11px;
+}
+
+.cart-delivery {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #85897e;
+  font-size: 10px;
+}
+
+.cart-delivery strong {
+  color: #4a6b50;
+  font-size: 10px;
+}
+
+.cart-delivery s {
+  margin-right: 5px;
+  color: #a2a398;
+}
+
+.cart-grand-total {
+  padding-top: 13px;
+  border-top: 1px solid #e3e5da;
+}
+
+.cart-total strong {
+  color: #244b39;
+  font-size: 17px;
+}
+
+.local-food-section {
+  margin: 20px 7.2% 0;
+  padding: 24px;
+  border: 1px solid #e3e5da;
+  background: #fbfaf6;
+}
+
+.local-food-heading {
+  margin-bottom: 18px;
+  display: flex;
   align-items: flex-end;
-  text-align: right;
+  justify-content: space-between;
+  gap: 24px;
 }
 
-.market-quote-price strong {
-  color: #2e4838;
-  font-size: 14px;
-  font-weight: 600;
+.local-food-heading h2 {
+  margin: 7px 0 0;
+  color: #244b39;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
 }
 
-.market-quote-price span {
+.local-food-heading > p {
+  margin: 0;
+  color: #85897e;
+  font-size: 10px;
+}
+
+.local-food-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.local-food-card {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #e8e9df;
+  background: #fffef9;
+}
+
+.local-food-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #758578;
   font-size: 9px;
 }
 
-.market-positive {
-  color: #47764e;
+.local-food-card h3 {
+  margin: 10px 0 8px;
+  color: #294936;
+  font-size: 13px;
 }
 
-.market-negative {
-  color: #b75e4c;
+.local-food-card p {
+  margin: 0 0 8px;
+  color: #69736c;
+  font-size: 10px;
+  line-height: 1.6;
 }
 
-.market-quote-message {
+.local-food-card a {
+  color: #3d684d;
+  font-size: 10px;
+  text-decoration: none;
+}
+
+.local-food-message {
   margin: 0;
-  text-align: right;
+  padding: 22px;
+  border: 1px solid #e8e9df;
+  background: #fffef9;
+  color: #85897e;
+  font-size: 11px;
+  text-align: center;
 }
 
-.market-quote-error {
+.local-food-error {
   color: #a96843;
 }
 
@@ -777,70 +917,99 @@
   cursor: pointer;
 }
 
-.story-banner {
-  position: relative;
-  min-height: 323px;
+.seasonal-fruit-section {
+  padding: 76px 7.2%;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: #e9ede2;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: 7%;
+  background: #f4f3e9;
 }
 
-.story-image {
-  min-height: 323px;
+.seasonal-fruit-copy h2 {
+  margin: 17px 0 13px;
+  color: #244b39;
+  font-family: var(--serif);
+  font-size: 35px;
+  font-weight: 500;
+  letter-spacing: -0.08em;
+}
+
+.seasonal-fruit-copy h2 em {
+  color: #c17345;
+  font-style: normal;
+}
+
+.seasonal-fruit-copy > p {
+  max-width: 390px;
+  margin: 0;
+  color: #7f8579;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.seasonal-fruit-price {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.seasonal-fruit-price strong {
+  color: #2b4334;
+  font-size: 20px;
+}
+
+.seasonal-fruit-price s {
+  color: #a2a398;
+  font-size: 12px;
+}
+
+.seasonal-fruit-price small {
+  width: fit-content;
+  padding: 4px 7px;
+  background: #f1dfd2;
+  color: #a96843;
+  font-size: 8px;
+}
+
+.seasonal-fruit-price span {
+  color: #96998f;
+  font-size: 9px;
+}
+
+.seasonal-fruit-copy button {
+  margin-top: 22px;
+  padding: 11px 18px;
+  border: 1px solid #315d43;
+  background: #315d43;
+  color: #fffef7;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.seasonal-fruit-image {
+  position: relative;
+  min-height: 330px;
   overflow: hidden;
+  background: #e7e5d8;
 }
 
-.story-image img {
+.seasonal-fruit-image img {
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
 }
 
-.story-copy {
-  padding: 54px 12% 48px;
-  align-self: center;
-}
-
-.story-copy h2 {
-  margin: 18px 0 12px;
-  color: #244b39;
-  font-family: var(--serif);
-  font-size: 31px;
-  font-weight: 500;
-  letter-spacing: -0.07em;
-  line-height: 1.3;
-}
-
-.story-copy p {
-  max-width: 355px;
-  color: #788273;
-  font-size: 10px;
-  line-height: 1.9;
-}
-
-.story-copy a {
-  margin-top: 23px;
-  padding-bottom: 7px;
-  display: inline-flex;
-  gap: 12px;
-  border-bottom: 1px solid #abb8a5;
-  color: #3e5b46;
-  font-size: 10px;
-  text-decoration: none;
-}
-
-.story-stamp {
+.seasonal-fruit-image span {
   position: absolute;
-  right: 6.4%;
-  bottom: 25px;
-  color: #89937e;
-  font-family: var(--serif);
-  font-size: 8px;
-  letter-spacing: 0.16em;
-  line-height: 1.5;
-  text-align: center;
-  transform: rotate(-9deg);
+  top: 18px;
+  left: 18px;
+  padding: 7px 10px;
+  background: #f9f8efed;
+  color: #a96843;
+  font-size: 9px;
 }
 
 .site-footer {
@@ -849,6 +1018,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
   background: #244b39;
   color: #d7ddcf;
 }
@@ -879,6 +1050,19 @@
   color: #91a28e;
   font-size: 8px;
   letter-spacing: 0.1em;
+}
+
+.footer-details {
+  width: 100%;
+  padding-top: 13px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  border-top: 1px solid #ffffff1f;
+  color: #91a28e;
+  font-size: 7px;
+  line-height: 1.6;
 }
 
 .toast {
@@ -923,6 +1107,11 @@
     padding: 0 5%;
   }
 
+  .cart-panel {
+    top: 72px;
+    right: 15px;
+  }
+
   .main-nav {
     gap: 20px;
   }
@@ -942,9 +1131,13 @@
     padding-left: 5%;
   }
 
-  .market-today {
+  .local-food-section {
     margin-right: 5%;
     margin-left: 5%;
+  }
+
+  .local-food-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hero {
@@ -982,33 +1175,23 @@
     display: none;
   }
 
-  .market-today {
+  .local-food-section {
     margin: 14px 15px 0;
     padding: 15px;
-    align-items: stretch;
-    flex-direction: column;
-    gap: 12px;
   }
 
-  .market-today-heading h2 {
+  .local-food-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .local-food-heading h2 {
     font-size: 18px;
   }
 
-  .market-today-quotes {
-    gap: 8px;
-  }
-
-  .market-quote {
-    min-height: 72px;
-    padding: 10px;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .market-quote-price {
-    align-items: flex-start;
-    text-align: left;
+  .local-food-grid {
+    grid-template-columns: 1fr;
   }
 
   .site-header {
@@ -1100,6 +1283,20 @@
     padding: 62px 20px 65px;
   }
 
+  .seasonal-fruit-section {
+    padding: 55px 20px;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .seasonal-fruit-copy h2 {
+    font-size: 29px;
+  }
+
+  .seasonal-fruit-image {
+    min-height: 230px;
+  }
+
   .section-heading {
     align-items: flex-end;
   }
@@ -1180,28 +1377,6 @@
     height: 28px;
   }
 
-  .story-banner {
-    grid-template-columns: 1fr;
-  }
-
-  .story-image {
-    min-height: 210px;
-    max-height: 250px;
-  }
-
-  .story-copy {
-    padding: 35px 24px 43px;
-  }
-
-  .story-copy h2 {
-    font-size: 29px;
-  }
-
-  .story-stamp {
-    right: 24px;
-    bottom: 24px;
-  }
-
   .site-footer {
     min-height: 130px;
     padding: 24px 21px;
@@ -1216,6 +1391,12 @@
 
   .site-footer > span {
     font-size: 7px;
+  }
+
+  .footer-details {
+    justify-content: flex-start;
+    gap: 4px 12px;
+    font-size: 6px;
   }
 
   .toast {
